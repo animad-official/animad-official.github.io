@@ -243,6 +243,10 @@
 @media(max-width:720px){#rules .rules-welcome{font-size:clamp(16px,4.4vw,18px);}}
 
 /* ANIMAD-DRINK-20261127: drink menu before shisha, full-length readable menu posters. */
+/* ANIMAD-DRINK-UPDATE-20261127: added drink poster; removed duplicate food cards and shisha table. */
+.animad-drink-poster{margin-top:24px;}
+.animad-drink-poster + .animad-poster-gallery{margin-top:28px;}
+
 #drinks { scroll-margin-top:28px; }
 .animad-drinks-section { border-top:1px solid var(--line); padding-bottom:clamp(32px,5vw,58px); }
 .animad-poster-gallery { max-width:590px; }
@@ -274,14 +278,132 @@
 }
 
 
-/* ANIMAD-DRINK-MENU-20261127: drink poster first; remove duplicate menu cards. */
-.animad-drinks-section .animad-main-drink-menu{margin-top:28px;margin-bottom:34px}
-.animad-drinks-section .animad-main-drink-menu .animad-poster-button img{aspect-ratio:1055 / 1491;height:auto;max-height:none;object-fit:contain}
-.animad-drinks-section .animad-main-drink-menu + .gallery-block{margin-top:24px}
-@media(max-width:720px){
-  .animad-drinks-section .animad-main-drink-menu{margin-top:24px;margin-bottom:25px}
-  .animad-drinks-section .animad-main-drink-menu + .gallery-block{margin-top:20px}
+/* ANIMAD-DRINK-PAIR-20261127: two poster images side by side on desktop and iPhone. */
+.animad-drink-poster-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:clamp(12px,2.6vw,28px);
+  margin-top:25px;
 }
+.animad-drink-poster-grid .gallery-block,
+.animad-drink-poster-grid .animad-drink-poster,
+.animad-drink-poster-grid .animad-drink-poster + .animad-poster-gallery{
+  min-width:0;max-width:none;margin:0;
+}
+.animad-drink-poster-grid .gallery-head{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  gap:4px;min-height:65px;margin:0 0 10px;
+}
+.animad-drink-poster-grid .gallery-head h3{font-size:clamp(15px,1.6vw,20px);line-height:1.4;}
+.animad-drink-poster-grid .animad-poster-button{width:100%;max-width:none;box-sizing:border-box;}
+.animad-drink-poster-grid .animad-poster-button img{display:block;width:100%;height:auto;aspect-ratio:1055/1491;object-fit:contain;}
+.animad-drink-poster-grid .animad-poster-reservation{box-sizing:border-box;width:100%;max-width:none;white-space:normal;line-height:1.5;}
+.animad-drink-poster-grid .menu-note{margin-top:12px;line-height:1.5;}
+@media(max-width:720px){
+  .animad-drink-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px;}
+  .animad-drink-poster-grid .gallery-head{min-height:52px;justify-content:flex-end;gap:0;margin-bottom:7px;}
+  .animad-drink-poster-grid .gallery-head h3{font-size:clamp(12px,3.4vw,15px);line-height:1.45;overflow-wrap:anywhere;}
+  .animad-drink-poster-grid .gallery-head span{display:none;}
+  .animad-drink-poster-grid .animad-poster-button{padding:5px;}
+  .animad-drink-poster-grid .animad-poster-button>span{font-size:clamp(10px,2.9vw,12px);padding:8px 3px 4px;gap:4px;}
+  .animad-drink-poster-grid .animad-poster-reservation{min-height:48px;margin-top:9px;padding:9px 7px;gap:6px;font-size:clamp(11px,2.95vw,13px);}
+  .animad-drink-poster-grid .animad-poster-reservation .an-arrow{width:14px;height:14px;min-width:14px;}
+  .animad-drink-poster-grid .menu-note{font-size:10px;margin-top:9px;}
+}
+@media(max-width:370px){
+  .animad-drink-poster-grid{gap:7px;}
+  .animad-drink-poster-grid .gallery-head h3{font-size:11px;}
+}
+
+
+/* ANIMAD-VENUE-BACKGROUND-V2-20261127: background spans details through bottom;
+   darken slightly, keep menus interactive, show left sofas on mobile. */
+.venue-photo-zone {
+  position:relative;
+  isolation:isolate;
+  background:#111116;
+}
+.venue-photo-zone .venue-photo-layer {
+  position:sticky;
+  top:0;
+  z-index:0;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  margin-bottom:-100vh;
+  margin-bottom:-100svh;
+  pointer-events:none;
+  background-image:
+    linear-gradient(180deg,rgba(9,10,14,.76) 0%,rgba(9,10,14,.84) 100%),
+    url('./assets/venue-floor.webp');
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+/* Explicitly stack *all* content above the photo, including drink/food menus.
+   Opaque poster cards and buttons remain untouched for readability. */
+.venue-photo-zone > section {
+  position:relative;
+  z-index:1;
+  background:transparent;
+}
+.venue-photo-zone > .lineup-section,
+.venue-photo-zone > .extra-menu,
+.venue-photo-zone > .join-section {
+  background:transparent;
+}
+.event-overview .overview-schedule-item > .overview-entry-note {
+  display:inline-flex;
+  align-items:center;
+  margin-top:8px;
+  padding:3px 9px;
+  border:1px solid rgba(154,255,180,.45);
+  border-radius:5px;
+  background:rgba(154,255,180,.09);
+  color:#aaffc4;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.015em;
+  line-height:1.5;
+  white-space:nowrap;
+}
+@media (max-width:720px) {
+  .venue-photo-zone .venue-photo-layer {
+    background-image:
+      linear-gradient(180deg,rgba(9,10,14,.80),rgba(9,10,14,.87)),
+      url('./assets/venue-floor.webp');
+    /* Keep the left-side sofas in frame even on portrait iPhones. */
+    background-position:center center,left center;
+  }
+  .event-overview .overview-schedule-item > .overview-entry-note {
+    font-size:10px;
+    padding:3px 7px;
+    margin-top:7px;
+  }
+}
+
+
+/* ANIMAD TIMETABLE 2026-12-01 */
+#timetable { scroll-margin-top:28px; border-top:1px solid rgba(255,255,255,.15); padding-top:clamp(35px,5vw,58px); }
+#timetable .timetable-hint { margin:9px 0 22px; color:#c2c2ce; font-size:12px; }
+#timetable .timetable-poster-button {
+  width:min(100%,620px); margin-inline:auto; padding:9px; box-sizing:border-box;
+  border-color:rgba(38,210,240,.65); background:rgba(12,13,20,.86);
+}
+#timetable .timetable-poster-button img {
+  display:block; width:100%; height:auto; aspect-ratio:1572/2048;
+  object-fit:contain; background:#050508; border-radius:4px;
+}
+#timetable .timetable-poster-button > span {
+  font-size:clamp(12px,1.5vw,14px); padding:10px 9px 6px; color:#dffaff;
+}
+@media(max-width:720px){
+  #timetable .timetable-hint{margin:7px 0 15px;font-size:11px;}
+  #timetable .timetable-poster-button{padding:5px;}
+  #timetable .timetable-poster-button > span{padding:8px 6px 4px;}
+}
+
 </style>
 </head>
 <body><a class="skip" href="#main">本文へスキップ</a>
@@ -303,6 +425,8 @@
   <div class="genre-ticker-desktop"><span>ANISON / JPOP / KPOP / VOCALOID / GAME SONG / VTUBER / INTERNET SONG / ALL GENRES</span></div>
   <div class="genre-ticker-mobile" aria-hidden="true"><span>ANISON / JPOP / KPOP / VOCALOID</span><span>GAME SONG / VTUBER / INTERNET SONG / ALL GENRES</span></div>
 </div>
+<div class="venue-photo-zone">
+  <div class="venue-photo-layer" aria-hidden="true"></div>
 <section aria-labelledby="details-title" class="section wrap event-overview" id="details">
 <div class="section-intro"><span class="section-tag">EVENT INFORMATION</span><h2 id="details-title">イベント詳細</h2></div>
 <div class="overview-grid">
@@ -310,7 +434,7 @@
   <span class="overview-edition">ANIMAD VOL.9</span>
   <div class="overview-schedule-grid">
     <div class="overview-schedule-item"><span>開催日</span><strong>2026年12月5日（土）</strong></div>
-    <div class="overview-schedule-item"><span>開催時間</span><strong>15:00〜20:00</strong></div>
+    <div class="overview-schedule-item"><span>開催時間</span><strong>15:00〜20:00</strong><small class="overview-entry-note">途中入退場OK！</small></div>
   </div>
 </div>
 <div class="overview-venue"><span>会場</span><strong>Chill collection 渋谷センター街店</strong><small>東京都渋谷区宇田川町13-11 Kn渋谷1ビル B1F</small><a href="https://chillcollection.net/access/" rel="noopener noreferrer" target="_blank">会場・アクセス <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div>
@@ -331,14 +455,31 @@
   <span class="shisha-price-jump-guide">メニューを見る <svg class="an-arrow an-arrow-down" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14 M6 13l6 6 6-6"/></svg></span>
 </a>
 <div class="champagne-reservation"><div class="champagne-reservation-copy"><span class="section-tag">CHAMPAGNE RESERVATION</span><h3>シャンパン予約</h3></div><a class="champagne-reservation-button" href="https://forms.gle/b7xAdKNQwHqxkJFHA" rel="noopener noreferrer" target="_blank">シャンパンのご予約はこちら！<svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></section>
+<!-- ANIMAD-TIMETABLE-20261201: official published timetable -->
+<section class="section wrap event-timetable" id="timetable" aria-labelledby="timetable-title">
+  <span class="section-tag">DJ TIMETABLE / 2026.12.05</span>
+  <h2 id="timetable-title">タイムテーブル</h2>
+  <p class="timetable-hint">画像をタップすると拡大して確認できます。</p>
+  <button type="button" class="menu-image-button timetable-poster-button"
+    data-full="./assets/menu/timetable-vol9.jpg"
+    data-caption="ANIMAD VOL.9 タイムテーブル 2026年12月5日"
+    aria-label="ANIMAD VOL.9のタイムテーブル画像を拡大する">
+    <img src="./assets/menu/timetable-vol9.jpg" width="1572" height="2048" loading="lazy" decoding="async"
+      alt="ANIMAD VOL.9 タイムテーブル。15:00 かみてゃん。、15:30 黒跪カレン、16:00 takumi、16:30 MIHASHI、17:10 神戸、17:50 ぽにょ皇子、18:30 りさまる、19:10 佳乃。VJ DAL。20:00 CLOSE。">
+    <span>タイムテーブルを拡大
+      <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg>
+    </span>
+  </button>
+</section>
 <section aria-labelledby="lineup-title" class="lineup-section" id="lineup"><div class="wrap section"><h2 id="lineup-title">出演者</h2><div class="lineup-grid confirmed" id="lineup-cards"><h3 class="lineup-role">DJ</h3><article class="artist-card"><div class="artist-art pattern-one artist-art-has-photo"><img class="artist-photo" src="./artist-ponyo.webp" alt="ぽにょ皇子の出演者写真" loading="lazy" decoding="async" style="object-position:50% 25%"></div><div class="artist-info"><span class="artist-affiliation is-guest">GUEST DJ</span><span class="tiny-label">DJ</span><h3>ぽにょ皇子</h3><a class="artist-x-link" href="https://x.com/Ponyoouji" target="_blank" rel="noopener noreferrer" aria-label="ぽにょ皇子のXプロフィールを開く">X @Ponyoouji <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><article class="artist-card"><div class="artist-art pattern-two artist-art-has-photo"><img class="artist-photo" src="./artist-risamaru.webp" alt="りさまるの出演者写真" loading="lazy" decoding="async" style="object-position:50% 32%"></div><div class="artist-info"><span class="artist-affiliation is-guest">GUEST DJ</span><span class="tiny-label">DJ</span><h3>りさまる</h3><a class="artist-x-link" href="https://x.com/risa_smash" target="_blank" rel="noopener noreferrer" aria-label="りさまるのXプロフィールを開く">X @risa_smash <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><article class="artist-card"><div class="artist-art pattern-three artist-art-has-photo"><img class="artist-photo" src="./artist-kamiteyan.webp" alt="かみてゃん。の出演者写真" loading="lazy" decoding="async" style="object-position:50% 26%"></div><div class="artist-info"><span class="artist-affiliation is-guest">GUEST DJ</span><span class="tiny-label">DJ</span><h3>かみてゃん。</h3><a class="artist-x-link" href="https://x.com/mura_teya" target="_blank" rel="noopener noreferrer" aria-label="かみてゃん。のXプロフィールを開く">X @mura_teya <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><article class="artist-card"><div class="artist-art pattern-one artist-art-has-photo"><img class="artist-photo" src="./artist-kobe.webp" alt="神戸の出演者写真" loading="lazy" decoding="async" style="object-position:50% 28%"></div><div class="artist-info"><span class="artist-affiliation is-guest">GUEST DJ</span><span class="tiny-label">DJ</span><h3>神戸</h3><a class="artist-x-link" href="https://x.com/0989___" target="_blank" rel="noopener noreferrer" aria-label="神戸のXプロフィールを開く">X @0989___ <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><article class="artist-card"><div class="artist-art pattern-two artist-art-has-photo"><img class="artist-photo" src="./artist-takumi.webp" alt="takumiの出演者写真" loading="lazy" decoding="async" style="object-position:50% 39%"/></div><div class="artist-info"><span class="artist-affiliation is-guest">GUEST DJ</span><span class="tiny-label">DJ</span><h3>takumi</h3><a class="artist-x-link" href="https://x.com/xtxxkxxmx" target="_blank" rel="noopener noreferrer" aria-label="takumiのXプロフィールを開く">X @xtxxkxxmx <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><article class="artist-card"><div class="artist-art pattern-three artist-art-has-photo"><img class="artist-photo" src="./artist-mihashi.webp" alt="MIHASHIの出演者写真" loading="lazy" decoding="async" style="object-position:50% 7%"></div><div class="artist-info"><span class="artist-affiliation is-resident">RESIDENT DJ</span><span class="tiny-label">DJ</span><h3>MIHASHI</h3><a class="artist-x-link" href="https://x.com/t3843" target="_blank" rel="noopener noreferrer" aria-label="MIHASHIのXプロフィールを開く">X @t3843 <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><article class="artist-card"><div class="artist-art pattern-one artist-art-has-photo"><img class="artist-photo" src="./artist-yoshino.webp" alt="佳乃の出演者写真" loading="lazy" decoding="async" style="object-position:50% 24%"></div><div class="artist-info"><span class="artist-affiliation is-resident">RESIDENT DJ</span><span class="tiny-label">DJ</span><span class="birthday-label">HAPPY BIRTHDAY</span><h3>佳乃</h3><a class="artist-x-link" href="https://x.com/ysn1215ysn" target="_blank" rel="noopener noreferrer" aria-label="佳乃のXプロフィールを開く">X @ysn1215ysn <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><h3 class="lineup-role">VJ</h3><article class="artist-card"><div class="artist-art pattern-two artist-art-has-photo"><img class="artist-photo" src="./artist-dal.webp" alt="DALの出演者写真" loading="lazy" decoding="async" style="object-position:50% 45%"></div><div class="artist-info"><span class="artist-affiliation is-guest">GUEST VJ</span><span class="tiny-label">VJ</span><h3>DAL</h3><a class="artist-x-link" href="https://x.com/Dal_Titor" target="_blank" rel="noopener noreferrer" aria-label="DALのXプロフィールを開く">X @Dal_Titor <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><h3 class="lineup-role">TEQUILA GIRL</h3><article class="artist-card"><div class="artist-art pattern-three artist-art-has-photo"><img class="artist-photo" src="./artist-genya.webp" alt="GENYA The Notoriousの出演者写真" loading="lazy" decoding="async" style="object-position:50% 34%"></div><div class="artist-info"><span class="tiny-label">TEQUILA GIRL</span><h3>GENYA The Notorious</h3><a class="artist-x-link" href="https://x.com/We_can_Mohican" target="_blank" rel="noopener noreferrer" aria-label="GENYA The NotoriousのXプロフィールを開く">X @We_can_Mohican <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><article class="artist-card"><div aria-hidden="true" class="artist-art pattern-one artist-art-has-photo"><img class="artist-photo" src="./artist-gerochan.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"/></div><div class="artist-info"><span class="tiny-label">TEQUILA GIRL</span><span class="birthday-label">HAPPY BIRTHDAY</span><h3 class="artist-name-gerochan">夏城 陽詩a.k.aげろちゃん</h3><a class="artist-x-link" href="https://x.com/gereegero2" target="_blank" rel="noopener noreferrer" aria-label="夏城 陽詩a.k.aげろちゃんのXプロフィールを開く">X @gereegero2 <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><div aria-label="HAPPENING BOYとMAD GIRL" class="lineup-side-by-side"><section aria-labelledby="lineup-happening-boy" class="lineup-side-role"><h3 class="lineup-role" id="lineup-happening-boy">HAPPENING BOY</h3><article class="artist-card"><div class="artist-art pattern-two artist-art-has-photo"><img class="artist-photo" src="./artist-nugijun.webp" alt="妲井 准の出演者写真" loading="lazy" decoding="async" style="object-position:50% 34%"/></div><div class="artist-info"><span class="tiny-label">HAPPENING BOY</span><h3>妲井 准</h3><a class="artist-x-link" href="https://x.com/nugiJun" target="_blank" rel="noopener noreferrer" aria-label="妲井 准のXプロフィールを開く">X @nugiJun <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article></section><section aria-labelledby="lineup-mad-girl" class="lineup-side-role"><h3 class="lineup-role" id="lineup-mad-girl">MAD GIRL</h3><article class="artist-card"><div class="artist-art pattern-three artist-art-has-photo"><img class="artist-photo" src="./artist-gaosama.webp" alt="がおさまの出演者写真" loading="lazy" decoding="async" style="object-position:50% 29%"/></div><div class="artist-info"><span class="tiny-label">MAD GIRL</span><h3>がおさま</h3><a class="artist-x-link" href="https://x.com/gaosama_cos" target="_blank" rel="noopener noreferrer" aria-label="がおさまのXプロフィールを開く">X @gaosama_cos <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article></section></div><h3 class="lineup-role">DOOR STAFF</h3><div class="staff-first-row"><article class="artist-card"><div class="artist-art pattern-one artist-art-has-photo"><img class="artist-photo" src="./artist-princess-gorilla.webp" alt="プリンセスゴリラの出演者写真" loading="lazy" decoding="async" style="object-position:51% 49%"></div><div class="artist-info"><span class="tiny-label">DOOR STAFF</span><h3>プリンセスゴリラ</h3><a class="artist-x-link" href="https://x.com/_princessGORIRA" target="_blank" rel="noopener noreferrer" aria-label="プリンセスゴリラのXプロフィールを開く">X @_princessGORIRA <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article></div><h3 class="lineup-role">BAR STAFF</h3><div class="staff-second-row"><article class="artist-card"><div class="artist-art pattern-two artist-art-has-photo"><img class="artist-photo" src="./artist-yun.webp" alt="ゆんの出演者写真" loading="lazy" decoding="async" style="object-position:50% 36%"/></div><div class="artist-info"><span class="tiny-label">BAR STAFF</span><h3>ゆん</h3><a class="artist-x-link" href="https://x.com/yun_dayoiii" target="_blank" rel="noopener noreferrer" aria-label="ゆんのXプロフィールを開く">X @yun_dayoiii <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article><article class="artist-card"><div class="artist-art pattern-three artist-art-has-photo"><img class="artist-photo" src="./artist-taisei.webp" alt="泰成の出演者写真" loading="lazy" decoding="async" style="object-position:50% 23%"></div><div class="artist-info"><span class="tiny-label">BAR STAFF</span><h3>泰成</h3><a class="artist-x-link" href="https://x.com/taisei_hachito" target="_blank" rel="noopener noreferrer" aria-label="泰成のXプロフィールを開く">X @taisei_hachito <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article></div><h3 class="lineup-role">ORGANIZER</h3><article class="artist-card"><div class="artist-art pattern-one artist-art-has-photo"><img class="artist-photo" src="./artist-karen.webp" alt="黒跪カレンの出演者写真" loading="lazy" decoding="async" style="object-position:50% 20%"></div><div class="artist-info"><span class="tiny-label">ORGANIZER</span><h3>黒跪カレン</h3><a class="artist-x-link" href="https://x.com/kuroki_karen" target="_blank" rel="noopener noreferrer" aria-label="黒跪カレンのXプロフィールを開く">X @kuroki_karen <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></article></div><div class="crew-grid"></div></div></section>
 <section aria-labelledby="drinks-title" class="section wrap extra-menu animad-drinks-section" id="drinks">
   <span class="section-tag">DRINK / CHAMPAGNE &amp; SHOT</span>
   <h2 id="drinks-title">ドリンクメニュー</h2>
-  <div class="gallery-block animad-poster-gallery animad-main-drink-menu">
-    <div class="gallery-head"><h3>ドリンク一覧</h3><span>画像を押すと拡大します</span></div>
+  <div class="animad-drink-poster-grid" aria-label="ドリンクとシャンパン・ショットのメニュー">
+  <div class="gallery-block animad-poster-gallery animad-drink-poster">
+    <div class="gallery-head"><h3>カクテル・チューハイ・ソフトドリンク</h3><span>画像を押すと拡大します</span></div>
     <button type="button" class="menu-image-button animad-poster-button" data-full="./assets/menu/drink-menu.jpg" data-caption="ドリンクメニュー" aria-label="ドリンクメニューを拡大する">
-      <img src="./assets/menu/drink-menu.jpg" width="1055" height="1491" loading="lazy" decoding="async" alt="DRINK MENU。カクテル各800円、チューハイ各800円、アサヒビール900円、ソフトドリンク各700円、キャストドリンク1000円。"/>
+      <img src="./assets/menu/drink-menu.jpg" width="1055" height="1491" loading="lazy" decoding="async" alt="ドリンクメニュー。カクテル各800円、チューハイ各800円、アサヒビール900円、ソフトドリンク各700円、キャストドリンク1,000円。"/>
       <span>ドリンクメニュー <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></span>
     </button>
   </div>
@@ -350,6 +491,7 @@
     </button>
     <a class="champagne-reservation-button animad-poster-reservation" href="https://forms.gle/b7xAdKNQwHqxkJFHA" target="_blank" rel="noopener noreferrer">🍾 シャンパンのご予約はこちら！ <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a>
     <p class="menu-note">※ お酒の提供は20歳以上の方に限ります。</p>
+  </div>
   </div>
 </section>
 <section aria-labelledby="menu-title" class="section wrap extra-menu" id="menu">
@@ -374,12 +516,25 @@
 </div>
 <p class="menu-note">※ シーシャ・飲酒は20歳以上の方に限ります。</p>
 </section>
-<section aria-labelledby="rules-title" class="wrap section event-rules" id="rules"><h2 id="rules-title">注意事項</h2><ul><li><strong class="rules-welcome">セクシーコスプレ / 露出 / 珍装 / ドカ飲み大歓迎！</strong><br/>セクハラや暴力は絶対ダメ！</li><li><strong class="rules-welcome">オタ芸大歓迎！</strong><br/>ぶつからないよう、周りに気をつけて楽しんでください！</li><li>更衣室のご用意はございません。お手数ですが、お手洗いでのお着替えが可能なものでご来店くださいませ！</li><li>身分証明書を持参してください。</li><li>飲み物、食べ物のお持ち込みはご遠慮ください。</li><li>貴重品は完全自己管理とさせていただきます。</li><li>飲酒量は自分が楽しめる範囲に留めましょう！</li><li>DJブース越しの乾杯は絶対NG！<br/>シーシャ台等を含め、店舗機材を破損させた場合、修理費を請求させて頂きます。</li><li>お酒・シーシャの提供は20歳以上の方に限ります。</li></ul></section><section aria-labelledby="join-title" class="join-section" id="join"><div class="wrap section"><h2 id="join-title">参加表明</h2><a class="hero-main-action" href="./rsvp.html" style="display:inline-flex;align-items:center;gap:1rem;min-height:60px;padding:15px 26px;border-radius:9px;text-decoration:none;background:linear-gradient(90deg,#32d8f6 0%,#8dffb9 100%);color:#071018;font-weight:900">参加表明・参加者一覧 <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></section>
+<section aria-labelledby="rules-title" class="wrap section event-rules" id="rules"><h2 id="rules-title">ご案内・注意事項</h2><ul>
+<li><strong class="rules-welcome">セクシーコスプレ / 露出 / 珍装 / ドカ飲み大歓迎！</strong><br/>セクハラ・暴力行為は絶対NG！<br/>露出の多い衣装での店外への移動はご遠慮ください。<br/>店舗の目の前には交番がありますので、店外ではお行儀よくお願いします！👮</li>
+<li><strong class="rules-welcome">オタ芸大歓迎！</strong><br/>ぶつからないよう、周りに気をつけて楽しんでください！</li>
+<li><strong class="rules-welcome">途中入退場OK！</strong><br/>ほかのご予定とのハシゴも大歓迎！<br/>お好きなタイミングで、自由に遊びに来てください⚡</li>
+<li>ソファ席はシーシャ・シャンパンをご注文の方を優先とさせていただきます。<br/>混雑時は譲り合ってご利用ください！</li>
+<li>更衣室のご用意はございません。お手数ですが、お手洗いでのお着替えが可能なものでご来店くださいませ！</li>
+<li>身分証明書を持参してください。</li>
+<li>飲み物、食べ物のお持ち込みはご遠慮ください。</li>
+<li>貴重品は完全自己管理とさせていただきます。</li>
+<li>飲酒量は自分が楽しめる範囲に留めましょう！</li>
+<li>DJブース越しの乾杯は絶対NG！<br/>シーシャ台を含む店舗機材・設備や店内を破損・汚損された場合は、修理・清掃等にかかる費用をご請求させていただきます！<br/>破壊は己の身体のみで！</li>
+<li>お酒・シーシャの提供は20歳以上の方に限ります。</li>
+</ul></section><section aria-labelledby="join-title" class="join-section" id="join"><div class="wrap section"><h2 id="join-title">参加表明</h2><a class="hero-main-action" href="./rsvp.html" style="display:inline-flex;align-items:center;gap:1rem;min-height:60px;padding:15px 26px;border-radius:9px;text-decoration:none;background:linear-gradient(90deg,#32d8f6 0%,#8dffb9 100%);color:#071018;font-weight:900">参加表明・参加者一覧 <svg class="an-arrow an-arrow-up-right" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7 M8 7h9v9"/></svg></a></div></section>
 <dialog aria-label="メニュー画像の拡大表示" class="menu-lightbox" id="menu-lightbox">
 <div class="lightbox-head"><p id="lightbox-caption"></p><button aria-label="画像を閉じる" class="lightbox-close" type="button">閉じる ×</button></div>
 <div class="lightbox-content"><img alt="拡大したメニュー画像" id="lightbox-image"/></div>
 </dialog>
 <section class="wrap closing-copy" aria-label="イベントメッセージ"><p class="closing-line">日常を破壊して、MADな夜を</p></section>
+</div><!-- end venue-photo-zone: through all menus, rules and RSVP -->
 </main>
 <footer class="wrap footer"><a aria-label="ANIMAD トップ" class="brand" href="#"><img alt="ANIMAD アニマッド" height="232" src="./assets/animad-logo.png" width="1024"/></a></footer>
 <noscript><p class="noscript-note">参加表明ページの利用にはJavaScriptが必要です。</p></noscript>
